@@ -1,0 +1,37 @@
+[
+  {
+    "cargo": "Analista de QA",
+    "salarioBase": 6500,
+    "categoriaMercadoria": "Periféricos",
+    "precoBase": 299.9,
+    "nomeMercadoriaBase": "Mouse Sem Fio"
+  },
+  {
+    "cargo": "Engenheiro de Software",
+    "salarioBase": 9500,
+    "categoriaMercadoria": "Monitores",
+    "precoBase": 1499.0,
+    "nomeMercadoriaBase": "Monitor 24 Full HD"
+  },
+  {
+    "cargo": "Engenheiro de Performance",
+    "salarioBase": 11000,
+    "categoriaMercadoria": "Redes",
+    "precoBase": 459.5,
+    "nomeMercadoriaBase": "Roteador Gigabit"
+  },
+  {
+    "cargo": "Product Owner",
+    "salarioBase": 10200,
+    "categoriaMercadoria": "Armazenamento",
+    "precoBase": 389.0,
+    "nomeMercadoriaBase": "SSD NVMe 1TB"
+  },
+  {
+    "cargo": "DevOps",
+    "salarioBase": 10800,
+    "categoriaMercadoria": "Acessórios",
+    "precoBase": 179.9,
+    "nomeMercadoriaBase": "Hub USB-C"
+  }
+]
