@@ -2,6 +2,11 @@
 
 Projeto local em **Node.js + Express** com autenticação **JWT**, documentação **Swagger (OAS 3.0)** e suíte modularizada de testes de carga com **k6** (pronto também para uso com o **MCP do k6**).
 
+## Entregáveis
+
+- **Repositório Git:** [github.com/julianaoliveiramenezes-arch/api-gestao-k6](https://github.com/julianaoliveiramenezes-arch/api-gestao-k6)
+- **Dashboard HTML da execução:** [relatorio-k6.html](./relatorio-k6.html) — relatório da execução mais recente dos modelos fechado e aberto.
+
 ---
 
 ## Estrutura do Repositório
