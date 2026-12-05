@@ -117,28 +117,16 @@ k6 run -e BASE_URL=http://localhost:3000 -e CLOSED_MAX_VUS=15 -e OPEN_TARGET_RAT
 
 | Conceito | Onde foi aplicado | Explicação |
 | :--- | :--- | :--- |
-| **Ramp-up e Ramp-down (`stages`)** | `test/k6/main.test.js` (`options.scenarios`) | Configurados estágios de subida gradual, platô e descida gradual tanto em `modelo_fechado_vus` quanto em `modelo_aberto_throughput`. 
-|
-| **Think Time (`sleep`)** | `test/k6/main.test.js` (`fluxoCompletoFechado`) | Uso de `sleep(ENV.THINK_TIME_SECONDS)` entre os grupos de ações para simular o tempo de pausa de um usuário real. 
-|
-| **Checks** | `test/k6/services/*.service.js` | Uso de `check(res, { ... })` em todas as requisições para validar status HTTP (`200`, `201`) e presença de campos obrigatórios (`token`, `id`, `status`).
- |
-| **Thresholds** | `test/k6/main.test.js` (`options.thresholds`) | Critérios de aprovação/reprovação sobre métricas nativas (`http_req_failed`, `http_req_duration`) e métricas customizadas (`tempo_cadastro_usuario`, `tempo_cadastro_entidade`, `tempo_consulta_entidade`, `taxa_falha_requisicao`). 
-|
-| **Geração dinâmica de dados únicos** | `test/k6/helpers/dataGenerator.js` | Funções `generateUserPayload`, `generateFuncionarioPayload`, `generateClientePayload` e `generateMercadoriaPayload` combinam `__VU`, `__ITER`, `Date.now()` e número aleatório para garantir `username`, `email`, `documento` e `sku` únicos sem colisão (`409`). 
-|
-| **Reaproveitamento de dados de outra request** | `test/k6/main.test.js` e `test/k6/services/*.service.js` | O `token` JWT retornado em `POST /login` é reutilizado no header `Authorization: Bearer <token>` das demais rotas, e o `id` retornado nos `POST` de funcionário, cliente e mercadoria é reutilizado nos respectivos `GET /{recurso}/{id}`.
- |
-| **Variáveis de ambiente** | `test/k6/config/env.js` | Leitura de `__ENV.BASE_URL`, `__ENV.API_USER`, `__ENV.API_PASSWORD`, `__ENV.CLOSED_MAX_VUS`, `__ENV.OPEN_TARGET_RATE` e `__ENV.THINK_TIME_SECONDS` com valores padrão. 
-|
+| **Ramp-up e Ramp-down (`stages`)** | `test/k6/main.test.js` (`options.scenarios`) | Configurados estágios de subida gradual, platô e descida gradual tanto em `modelo_fechado_vus` quanto em `modelo_aberto_throughput`. |
+| **Think Time (`sleep`)** | `test/k6/main.test.js` (`fluxoCompletoFechado`) | Uso de `sleep(ENV.THINK_TIME_SECONDS)` entre os grupos de ações para simular o tempo de pausa de um usuário real. |
+| **Checks** | `test/k6/services/*.service.js` | Uso de `check(res, { ... })` em todas as requisições para validar status HTTP (`200`, `201`) e presença de campos obrigatórios (`token`, `id`, `status`). |
+| **Thresholds** | `test/k6/main.test.js` (`options.thresholds`) | Critérios de aprovação/reprovação sobre métricas nativas (`http_req_failed`, `http_req_duration`) e métricas customizadas (`tempo_cadastro_usuario`, `tempo_cadastro_entidade`, `tempo_consulta_entidade`, `taxa_falha_requisicao`).|
+| **Geração dinâmica de dados únicos** | `test/k6/helpers/dataGenerator.js` | Funções `generateUserPayload`, `generateFuncionarioPayload`, `generateClientePayload` e `generateMercadoriaPayload` combinam `__VU`, `__ITER`, `Date.now()` e número aleatório para garantir `username`, `email`, `documento` e `sku` únicos sem colisão (`409`). |
+| **Reaproveitamento de dados de outra request** | `test/k6/main.test.js` e `test/k6/services/*.service.js` | O `token` JWT retornado em `POST /login` é reutilizado no header `Authorization: Bearer <token>` das demais rotas, e o `id` retornado nos `POST` de funcionário, cliente e mercadoria é reutilizado nos respectivos `GET /{recurso}/{id}`. |
+| **Variáveis de ambiente** | `test/k6/config/env.js` | Leitura de `__ENV.BASE_URL`, `__ENV.API_USER`, `__ENV.API_PASSWORD`, `__ENV.CLOSED_MAX_VUS`, `__ENV.OPEN_TARGET_RATE` e `__ENV.THINK_TIME_SECONDS` com valores padrão. |
 | **Massa externa com `SharedArray` (Data Driven Test)** | `test/k6/data/massa-dados.json` e `test/k6/helpers/dataLoader.js` | A massa de cargos, salários e categorias de mercadorias fica em arquivo JSON externo e é carregada em memória compartilhada uma única vez via `SharedArray`. 
-|
-| **Uso da função `setup`** | `test/k6/main.test.js` (`export function setup()`) | Executa `GET /status` e `POST /login` antes dos cenários de carga, retornando `{ baseToken }` para ser consumido pelo cenário aberto.
- |
-| **Criação de métricas customizadas** | `test/k6/helpers/metrics.js` | Definição das métricas `Trend` (`tempo_cadastro_usuario`, `tempo_cadastro_entidade`, `tempo_consulta_entidade`), `Counter` (`total_cadastros_sucesso`) e `Rate` (`taxa_falha_requisicao`). 
-|
-| **Modelo fechado (baseado em VUs)** | `test/k6/main.test.js` (`modelo_fechado_vus`) | Cenário configurado com `executor: 'ramping-vus'`, onde a carga é controlada diretamente pelo número de Usuários Virtuais concorrentes. 
-|
-| **Modelo aberto (baseado em throughput)** | `test/k6/main.test.js` (`modelo_aberto_throughput`) | Cenário configurado com `executor: 'ramping-arrival-rate'`, onde o k6 mantém a taxa alvo de iterações por segundo (`timeUnit: '1s'`) independentemente do tempo de resposta da API. 
-|
+| **Uso da função `setup`** | `test/k6/main.test.js` (`export function setup()`) | Executa `GET /status` e `POST /login` antes dos cenários de carga, retornando `{ baseToken }` para ser consumido pelo cenário aberto. |
+| **Criação de métricas customizadas** | `test/k6/helpers/metrics.js` | Definição das métricas `Trend` (`tempo_cadastro_usuario`, `tempo_cadastro_entidade`, `tempo_consulta_entidade`), `Counter` (`total_cadastros_sucesso`) e `Rate` (`taxa_falha_requisicao`).|
+| **Modelo fechado (baseado em VUs)** | `test/k6/main.test.js` (`modelo_fechado_vus`) | Cenário configurado com `executor: 'ramping-vus'`, onde a carga é controlada diretamente pelo número de Usuários Virtuais concorrentes. |
+| **Modelo aberto (baseado em throughput)** | `test/k6/main.test.js` (`modelo_aberto_throughput`) | Cenário configurado com `executor: 'ramping-arrival-rate'`, onde o k6 mantém a taxa alvo de iterações por segundo (`timeUnit: '1s'`) independentemente do tempo de resposta da API. |
 | **Modularização de testes** | `test/k6/config/`, `data/`, `helpers/`, `services/` e `main.test.js` | Separação clara de responsabilidades entre configurações, massa de dados, geradores/métricas, serviços de API e orquestração dos cenários. |
